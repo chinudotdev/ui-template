@@ -1,6 +1,12 @@
+import { Link, createFileRoute } from "@tanstack/react-router"
+
 import { Button } from "@/components/ui/button"
 
-export function App() {
+export const Route = createFileRoute("/")({
+  component: IndexPage,
+})
+
+function IndexPage() {
   return (
     <div className="flex min-h-svh p-6">
       <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
@@ -10,6 +16,9 @@ export function App() {
           <p>We&apos;ve already added the button component for you.</p>
           <Button className="mt-2">Button</Button>
         </div>
+        <Link to="/about" className="underline underline-offset-4">
+          Go to about
+        </Link>
         <div className="font-mono text-xs text-muted-foreground">
           (Press <kbd>d</kbd> to toggle dark mode)
         </div>
@@ -17,5 +26,3 @@ export function App() {
     </div>
   )
 }
-
-export default App
